@@ -1,13 +1,13 @@
 [project]
 name = "seedance-2-6-comfyui"
-description = "Seedance 2.6 partner teaser tracker for ComfyUI. Run Seedance 2.5 baselines and compare live HappyWan with the 45s / 70-reference teaser."
+description = "Seedance 2.6 & 2.6 Flash ComfyUI custom nodes (announced Dec 16, 2026 at Volcano Engine FORCE; API launching soon) with live Seedance 2.5 & HappyWan 45s workflows."
 version = "0.1.0"
 license = { file = "LICENSE" }
 dependencies = ["Pillow>=10.0.0"]
 
 [project.urls]
 Repository = "https://github.com/BeatAPI/seedance-2-6-comfyui"
-Homepage = "https://beatapi.io/seedance-2.5-api"
+Homepage = "https://beatapi.io/seedance-2.6-api"
 
 [tool.comfy]
 PublisherId = "beatapi"
