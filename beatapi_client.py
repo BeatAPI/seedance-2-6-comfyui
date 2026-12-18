@@ -1,4 +1,4 @@
-"""Zero-dependency BeatAPI gateway client for Seedance 2.6 ComfyUI custom nodes."""
+"""Zero-dependency BeatAPI gateway client for LIVE Seedance 2.6 & 2.6 Flash ComfyUI custom nodes."""
 from __future__ import annotations
 
 import io
@@ -6,13 +6,16 @@ import json
 import os
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from typing import Any, Dict
 
 DEFAULT_BASE_URL = "https://api.beatapi.io"
-DEFAULT_MODEL = "seedance-2.5"
+DEFAULT_MODEL = "seedance-2.6"
 MODEL_ENDPOINT = "/v1/videos/tasks"
+TASKS_ENDPOINT = "/v1/tasks"
+USER_AGENT = "beatapi-seedance-2-6-comfyui/0.1.2"
 
 
 class BeatAPIError(RuntimeError):
@@ -64,7 +67,7 @@ def upload_png_bytes(png_bytes: bytes, api_key: str, base_url: str = "") -> str:
             "Authorization": f"Bearer {resolve_api_key(api_key)}",
             "Content-Type": "image/png",
             "Content-Length": str(len(png_bytes)),
-            "User-Agent": "beatapi-comfyui/1.0.0",
+            "User-Agent": USER_AGENT,
         },
         body=png_bytes,
         timeout=60,
@@ -82,7 +85,7 @@ def submit_and_poll(
     base_url: str = "",
     poll_timeout: int = 600,
 ) -> Dict[str, Any]:
-    """Submit an async generation task to BeatAPI and poll GET /v1/tasks/{id} until terminal."""
+    """Submit an async video task to POST /v1/videos/tasks and poll GET /v1/tasks/{task_id} until terminal."""
     key = resolve_api_key(api_key)
     root = resolve_base_url(base_url)
     body = _http_json(
@@ -92,13 +95,13 @@ def submit_and_poll(
             "Authorization": f"Bearer {key}",
             "Content-Type": "application/json",
             "Idempotency-Key": str(uuid.uuid4()),
-            "User-Agent": "beatapi-comfyui/1.0.0",
+            "User-Agent": USER_AGENT,
         },
         body=json.dumps(payload).encode("utf-8"),
         timeout=45,
     )
     task = body.get("data") or body
-    task_id = task["id"]
+    task_id = str(task["id"])
     deadline = time.time() + max(15, poll_timeout)
 
     while task.get("status") not in ("succeeded", "failed", "canceled"):
@@ -108,8 +111,8 @@ def submit_and_poll(
         time.sleep(wait_s)
         poll_body = _http_json(
             "GET",
-            f"{root}/v1/tasks/{task_id}",
-            headers={"Authorization": f"Bearer {key}", "User-Agent": "beatapi-comfyui/1.0.0"},
+            f"{root}{TASKS_ENDPOINT}/{urllib.parse.quote(task_id, safe='')}",
+            headers={"Authorization": f"Bearer {key}", "User-Agent": USER_AGENT},
             timeout=30,
         )
         task = poll_body.get("data") or poll_body

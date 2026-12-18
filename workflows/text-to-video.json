@@ -35,7 +35,7 @@
       },
       "widgets_values": [
         "Golden-hour tracking shot over emerald sea cliffs with crisp ocean waves and ambient wind.",
-        "seedance-2.5",
+        "seedance-2.6",
         5,
         "720p",
         "16:9"
@@ -98,7 +98,7 @@
   "config": {},
   "extra": {
     "beatapi_workflow": "text-to-video",
-    "model": "seedance-2.5"
+    "model": "seedance-2.6"
   },
   "version": 0.4
 }

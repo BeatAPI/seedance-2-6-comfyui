@@ -1,14 +1,15 @@
 [project]
 name = "seedance-2-6-comfyui"
-description = "Seedance 2.6 (4-30s, 720p/1080p/4K, 50 refs, Video Edit & Extend) & 2.6 Flash ComfyUI custom nodes (BeatAPI gateway coming soon) with live Seedance 2.5 & HappyWan 45s workflows."
-version = "0.1.1"
+description = "LIVE Seedance 2.6 (4-30s, 720p/1080p/4K, 50 refs, edit/extend) & Seedance 2.6 Flash ComfyUI custom nodes on BeatAPI (20% off launch pricing, 100% failed-task refund) + 2.5/HappyWan workflows."
+version = "0.1.2"
 license = { file = "LICENSE" }
 dependencies = ["Pillow>=10.0.0"]
 
 [project.urls]
 Repository = "https://github.com/BeatAPI/seedance-2-6-comfyui"
 Homepage = "https://beatapi.io/seedance-2.6-api"
+Documentation = "https://docs.beatapi.io/api-reference/video-api/seedance-2-6"
 
 [tool.comfy]
 PublisherId = "beatapi"
-DisplayName = "BeatAPI Seedance 2.6 Nodes"
+DisplayName = "BeatAPI Seedance 2.6 & 2.6 Flash Nodes"
