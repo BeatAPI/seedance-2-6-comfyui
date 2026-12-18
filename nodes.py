@@ -13,6 +13,7 @@ from .beatapi_client import (
 )
 
 MODELS = ["seedance-2.5", "happywan"]
+# 480p is for live seedance-2.5 / happywan drafts; Seedance 2.6 starts at 720p (720p/1080p/4K).
 RESOLUTIONS = ["480p","720p","1080p","4K"]
 ASPECT_RATIOS = ["adaptive","21:9","16:9","4:3","1:1","3:4","9:16"]
 
