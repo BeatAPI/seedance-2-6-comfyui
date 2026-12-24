@@ -8,7 +8,7 @@ dependencies = ["Pillow>=10.0.0"]
 [project.urls]
 Repository = "https://github.com/BeatAPI/seedance-2-6-comfyui"
 Homepage = "https://beatapi.io/seedance-2.6-api"
-Documentation = "https://docs.beatapi.io/api-reference/video-api/seedance-2-6"
+Documentation = "https://beatapi.io/docs/api-reference/video-api/seedance-2-6"
 
 [tool.comfy]
 PublisherId = "beatapi"
