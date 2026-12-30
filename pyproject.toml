@@ -1,11 +1,16 @@
 [project]
 name = "seedance-2-6-comfyui"
-description = "LIVE Seedance 2.6 (4-30s, 720p/1080p/4K, 50 refs, edit/extend) & Seedance 2.6 Flash ComfyUI custom nodes on BeatAPI (20% off launch pricing, 100% failed-task refund) + 2.5/HappyWan workflows."
+description = "Seedance 2.6 and Flash ComfyUI nodes for generating, editing and saving video clips."
 version = "0.1.2"
 license = { file = "LICENSE" }
 dependencies = ["Pillow>=10.0.0"]
 
+keywords = ["seedance-2-6", "seedance-2-6-flash", "image-to-video", "comfyui"]
+
 [project.urls]
+"Seedance 2.6 Flash API" = "https://beatapi.io/seedance-2.6-flash-api"
+Pricing = "https://beatapi.io/pricing"
+"Prompt Gallery" = "https://beatapi.io/seedance-2-6-prompts"
 Repository = "https://github.com/BeatAPI/seedance-2-6-comfyui"
 Homepage = "https://beatapi.io/seedance-2.6-api"
 Documentation = "https://beatapi.io/docs/api-reference/video-api/seedance-2-6"
